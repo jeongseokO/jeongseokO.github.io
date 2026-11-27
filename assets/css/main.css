@@ -509,3 +509,24 @@ table.results tr.ours td.method { font-weight: 700; color: var(--accent); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+.speed-explorer { overflow: visible; }
+.speed-explorer .fig { width: 100%; min-width: 0; }
+.speed-control:not([hidden]) { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin: 0 0 .9rem; }
+.speed-control label { color: var(--ink-2); font-size: .85rem; font-weight: 650; }
+.speed-control select { background: var(--bg); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 6px; padding: .42rem .45rem; font: inherit; font-size: .85rem; }
+.speed-readings { display: grid; grid-template-columns: repeat(4, 1fr); gap: .85rem; border-top: 1px solid var(--rule); margin: .9rem 0 .55rem; padding-top: .85rem; }
+.speed-readings dt { color: var(--ink-3); font-size: .75rem; }
+.speed-readings dd { color: var(--ink); font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: .15rem 0 0; }
+.speed-readings small { font-size: .72rem; font-weight: 500; }
+@media (max-width: 540px) {
+  .speed-readings { grid-template-columns: repeat(2, 1fr); }
+  .speed-explorer.figure--inline { padding: .65rem; }
+  .speed-explorer .fg-axis, .speed-explorer .fg-head, .speed-explorer .fg-cut-t { font-size: 16px; }
+}
+
+#reproduce pre {
+  max-width: 100%; overflow-x: auto; padding: .9rem 1rem; margin: 1rem 0;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+  font-family: var(--mono); font-size: .8rem; line-height: 1.6;
+}

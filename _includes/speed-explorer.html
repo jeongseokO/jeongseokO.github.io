@@ -1,0 +1,22 @@
+{% assign ko = false %}{% if page.lang == "ko" %}{% assign ko = true %}{% endif %}
+<figure class="figure figure--inline speed-explorer" data-speed-explorer="">
+  <div class="speed-control" hidden>
+    <label for="speed-depth">{% if ko %}프롬프트를 처리할 층 수{% else %}Layers that process the prompt{% endif %}</label>
+    <select id="speed-depth">
+      {% for r in site.data.speed_results %}
+      <option value="{{ r.k }}" data-score="{{ r.avg }}" data-ttft="{{ r.first_ms }}" data-tpot="{{ r.token_ms }}" data-kv="{{ r.kv_gib }}"{% if r.ours %} selected{% endif %}>{{ r.k }} / 32{% if r.k == "32" %} · Full-IT{% endif %}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% if ko %}{% assign fig_title = "층별 KV 저장 범위. BoS와 생성 토큰은 32층 전체에, 일반 프롬프트는 선택한 하위층에 저장됩니다." %}{% else %}{% assign fig_title = "KV visibility across layers. BoS and generated tokens span all 32 layers. Ordinary prompt tokens stop at the selected depth." %}{% endif %}
+  {% include figures/speed.svg title=fig_title %}
+  <figcaption>{% if ko %}행 하나는 네 층입니다. 점선 칸은 해당 프롬프트 토큰의 KV가 없는 층입니다.{% else %}Each row covers four layers. An outlined cell marks a prompt token with no KV entry at that depth.{% endif %}</figcaption>
+  <dl class="speed-readings" aria-live="polite" aria-atomic="true">
+    <div><dt>{% if ko %}평균 점수{% else %}Average score{% endif %}</dt><dd data-reading="score">51.2</dd></div>
+    <div><dt>{% if ko %}첫 토큰{% else %}First token{% endif %}</dt><dd><span data-reading="ttft">17,199.90</span> <small>ms</small></dd></div>
+    <div><dt>{% if ko %}생성 토큰당{% else %}Per output token{% endif %}</dt><dd><span data-reading="tpot">38.64</span> <small>ms</small></dd></div>
+    <div><dt>{% if ko %}활성 KV{% else %}Active KV{% endif %}</dt><dd><span data-reading="kv">12.016</span> <small>GiB</small></dd></div>
+  </dl>
+  <figcaption>{% if ko %}점수는 OLMES 계열 평가 평균입니다. 시간과 메모리는 128K 프롬프트와 128개 생성 토큰에서 측정했습니다(표 2, 15–17).{% else %}Quality is the OLMES-style average. Timings and memory use a 128K prompt and a 128-token continuation (Tables 2, 15–17).{% endif %}</figcaption>
+</figure>
+<script defer src="{{ '/assets/js/speed.js' | relative_url }}"></script>
