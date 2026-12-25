@@ -1,4 +1,4 @@
-// Theme toggle and BibTeX copy. The page works without this file.
+// Theme toggle, email copy and BibTeX copy. The page works without this file.
 (function () {
   var root = document.documentElement;
 

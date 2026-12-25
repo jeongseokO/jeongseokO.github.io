@@ -1,0 +1,9 @@
+{%- comment -%} The links of one paper. `project` and `cite` are optional URLs. {%- endcomment -%}
+<ul class="links">
+  {%- if include.pub.links.doi %}<li><a href="{{ include.pub.links.doi }}">DOI</a></li>{% endif %}
+  {%- if include.pub.links.arxiv %}<li><a href="{{ include.pub.links.arxiv }}">{{ t.link_paper }}</a></li>{% endif %}
+  {%- if include.pub.links.code %}<li><a href="{{ include.pub.links.code }}">{{ t.link_code }}</a></li>{% endif %}
+  {%- if include.pub.links.data %}<li><a href="{{ include.pub.links.data }}">{{ t.link_data }}</a></li>{% endif %}
+  {%- if include.project %}<li><a class="project-link" href="{{ include.project | relative_url }}">{{ t.link_project }}</a></li>{% endif %}
+  {%- if include.cite %}<li><a href="{{ include.cite }}">BibTeX</a></li>{% endif %}
+</ul>

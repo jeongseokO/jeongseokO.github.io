@@ -14,8 +14,8 @@
   preprint: true
   year: 2026
   summary:
-    en: "SPEED runs ordinary prompt tokens through the lower layers and each generated token through the full model. On Llama-3.1-8B, keeping the prompt in 24 of 32 layers with one BoS anchor scored 51.2 against 51.4 for the full model. At 128K context it achieved 1.33× first-token speedup and 1.22× per-token speedup with 25% less active KV memory."
-    ko: "SPEED는 일반 프롬프트 토큰을 하위층에서 처리하고, 생성 토큰은 전체 층에서 처리합니다. Llama-3.1-8B에서 프롬프트를 32층 중 24층에 저장하고 상위층에 BoS 하나를 남겼을 때 평균 점수는 51.2였습니다(전체 모델 51.4). 128K 문맥에서 첫 토큰은 1.33배, 이후 토큰 생성은 1.22배 빨라졌고 활성 KV 메모리는 25% 줄었습니다."
+    en: "SPEED runs the prompt through the lower layers only, while every generated token still goes through the full model. On Llama-3.1-8B, with the prompt in 24 of 32 layers and only the BoS token kept above them, the average benchmark score was 51.2, against 51.4 for the full model. At 128K context the first token came 1.33× faster and each later token 1.22× faster, with 25% less active KV memory."
+    ko: "프롬프트는 하위층에서만 처리하고, 생성하는 토큰은 모델 전체를 통과시킵니다. Llama-3.1-8B에서 프롬프트를 32층 중 24층에만 저장하고 그 위에는 BoS 토큰 하나만 남겼을 때 벤치마크 평균은 51.2점이었습니다(전체 모델 51.4점). 128K 문맥에서 첫 토큰은 1.33배, 이후 토큰은 1.22배 빨라졌고 활성 KV 메모리는 25% 줄었습니다."
   links:
     arxiv: https://arxiv.org/abs/2605.06105
     code: https://github.com/jeongseokO/SPEED-Official
@@ -39,8 +39,8 @@
   venue: AAAI 2026
   year: 2026
   summary:
-    en: Picks the answer most of a model's sampled responses agree on by comparing learned summary-token embeddings rather than strings, so it also works for long, free-form answers. It adds at most 0.9% to inference time.
-    ko: 모델이 샘플링한 여러 응답을 문자열 대신 학습된 summary token 임베딩으로 비교해, 다수가 동의하는 답을 고릅니다. 그래서 길고 형식이 자유로운 답에도 쓸 수 있고, 추론 시간은 최대 0.9%만 늘어납니다.
+    en: Samples several responses from a model and returns the one that agrees best with the rest. Agreement is measured with learned summary-token embeddings instead of string matching, so it also works for long, free-form answers. It adds at most 0.9% to inference time.
+    ko: 모델이 샘플링한 여러 응답 가운데 나머지와 가장 잘 일치하는 응답을 고릅니다. 문자열 대신 학습된 summary token 임베딩으로 비교하므로 길고 형식이 자유로운 답에도 쓸 수 있습니다. 추론 시간은 최대 0.9% 늘어납니다.
   links:
     doi: https://doi.org/10.1609/aaai.v40i38.40536
     arxiv: https://arxiv.org/abs/2508.18395

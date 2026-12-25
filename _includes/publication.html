@@ -5,10 +5,11 @@
 {%- if pub.project_ref -%}
   {%- assign project = site.pages | where: "ref", pub.project_ref | where: "lang", page.lang | first -%}
 {%- endif -%}
-<article class="pub" id="pub-{{ pub.id }}">
-  <p class="pub-venue{% if pub.preprint %} pub-venue--preprint{% endif %}">{{ pub.venue }}</p>
+<article class="pub row" id="pub-{{ pub.id }}">
+  <p class="pub-venue margin">{{ pub.venue }}</p>
+  <div class="body">
   <h3 class="pub-title">{% if project %}<a href="{{ project.url | relative_url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
-  <p class="pub-authors">
+  <p class="pub-authors meta">
     {%- for a in pub.authors -%}
       {%- if a.me -%}<strong class="me">{{ a.name }}</strong>{%- else -%}{{ a.name }}{%- endif -%}
       {%- if a.corresponding -%}<sup class="pub-corr" title="{{ t.corresponding }}">*</sup>{%- endif -%}
@@ -18,13 +19,7 @@
   {%- if pub.summary %}
   <p class="pub-summary">{{ pub.summary[page.lang] }}</p>
   {%- endif %}
-  <div class="pub-links">
-    {%- if pub.links.doi %}<a class="chip" href="{{ pub.links.doi }}">DOI</a>{% endif %}
-    {%- if pub.links.arxiv %}<a class="chip" href="{{ pub.links.arxiv }}">{{ t.link_paper }}</a>{% endif %}
-    {%- if pub.links.code %}<a class="chip" href="{{ pub.links.code }}">{{ t.link_code }}</a>{% endif %}
-    {%- if pub.links.data %}<a class="chip" href="{{ pub.links.data }}">{{ t.link_data }}</a>{% endif %}
-    {%- if project %}<a class="chip chip--accent" href="{{ project.url | relative_url }}">{{ t.link_project }}</a>{% endif %}
-  </div>
+  {% include pub-links.html pub=pub project=project.url cite=nil %}
   {%- if pub.bibtex %}
   <details class="bibtex">
     <summary>BibTeX</summary>
@@ -34,4 +29,5 @@
     </div>
   </details>
   {%- endif %}
+  </div>
 </article>

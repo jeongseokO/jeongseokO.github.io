@@ -1,22 +1,19 @@
 en:
   nav_label: Main
-  nav_about: About
   nav_research: Research Interests
   nav_publications: Publications
+  nav_projects: Projects
   switch_label: 한국어
   switch_title: 한국어로 보기
   theme_toggle: Switch between light and dark theme
   skip: Skip to content
   updated: Last updated
-  sec_about: About
   sec_research: Research Interests
-  diagram_label: How the three research directions combine into trustworthy AI
   sec_education: Education
   sec_publications: Publications
   sec_projects: Projects
   sec_experience: Experience
   sec_service: Service
-  advised_by: Advised by
   email: Email
   cv_aria: CV (PDF, opens in a new tab)
   email_copied: Copied!
@@ -29,7 +26,6 @@ en:
   link_project: Project page
   copy: Copy
   copied: Copied
-  research: Research
   sec_citation: Citation
   tbl_model: Model
   tbl_method: Method
@@ -41,7 +37,6 @@ en:
   tbl_ours: LSC (ours)
   tbl_dtk: + Dynamic Top-K
   fig_note: Figure drawn for this page after Figure 1 of the paper.
-  speed_fig_note: "Drawn for this page with K = 24 of 32 layers. Each cell stands for a group of four layers."
   speed_tbl_label: SPEED quality and cost by cutoff
   speed_tbl_caption: "Quality is averaged over 11 benchmarks. Speedups and active KV savings are measured at 128K relative to the full-depth model (Table 2, BoS rows)."
   speed_tbl_setting: Setting
@@ -51,23 +46,20 @@ en:
   speed_tbl_kv: KV memory saved
 ko:
   nav_label: 주요 메뉴
-  nav_about: About
   nav_research: Research Interests
   nav_publications: Publications
+  nav_projects: Projects
   switch_label: English
   switch_title: View in English
   theme_toggle: 밝은 테마와 어두운 테마 전환
   skip: 본문으로 건너뛰기
   updated: 최종 수정
-  sec_about: About
   sec_research: Research Interests
-  diagram_label: 세 연구 방향이 모여 신뢰할 수 있는 AI가 되는 구조
   sec_education: Education
   sec_publications: Publications
   sec_projects: Projects
   sec_experience: Experience
   sec_service: Service
-  advised_by: 지도교수
   email: 이메일
   cv_aria: CV (PDF, 새 탭에서 열림)
   email_copied: 복사됨
@@ -80,7 +72,6 @@ ko:
   link_project: 프로젝트 페이지
   copy: 복사
   copied: 복사됨
-  research: Research
   sec_citation: Citation
   tbl_model: 모델
   tbl_method: 방법
@@ -92,7 +83,6 @@ ko:
   tbl_ours: LSC (제안 방법)
   tbl_dtk: + Dynamic Top-K
   fig_note: 논문 Figure 1을 바탕으로 이 페이지를 위해 다시 그린 그림입니다.
-  speed_fig_note: "32층 가운데 K = 24인 경우를 이 페이지를 위해 그렸습니다. 한 칸은 네 층을 나타냅니다."
   speed_tbl_label: K별 SPEED의 품질과 비용
   speed_tbl_caption: "품질은 벤치마크 11개의 평균입니다. 속도 향상과 활성 KV 절감은 128K 문맥에서 전체 깊이 모델과 비교한 값입니다(논문 표 2의 BoS 설정)."
   speed_tbl_setting: 설정

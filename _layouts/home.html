@@ -3,144 +3,101 @@ layout: default
 ---
 {%- include vars.html -%}
 {%- assign p = site.data.profile -%}
-<section class="hero" aria-labelledby="name">
-  <div class="container hero__inner">
-    {%- if p.photo %}
-    <img class="hero__photo" src="{{ p.photo | relative_url }}" alt="{{ p.name[page.lang] }}" width="152" height="152">
-    {%- else %}
-    <div class="hero__photo hero__photo--monogram" aria-hidden="true">{{ p.monogram }}</div>
-    {%- endif %}
-    <div class="hero__text">
-      <h1 id="name" class="hero__name">{{ p.name[page.lang] }}</h1>
-      <p class="hero__alt-name" lang="{{ other_lang }}">{{ p.name[other_lang] }}</p>
-      <p class="hero__role">{% if page.lang == "ko" %}{{ p.affiliation.ko }} {{ p.position.ko }}{% else %}{{ p.position[page.lang] }} · {{ p.affiliation[page.lang] }}{% endif %}</p>
-      <p class="hero__advisor">{{ t.advised_by }} <a href="{{ p.advisor.url }}">{{ p.advisor.name[page.lang] }}</a> · <a href="{{ p.lab.url }}">{{ p.lab.name }}</a></p>
-      <ul class="hero__links">
-        <li><a class="js-copy-email" href="mailto:{{ p.email }}" data-email="{{ p.email }}" data-copied="{{ t.email_copied }}" title="{{ t.email_copy_title }}: {{ p.email }}">{{ t.email }}</a></li>
-        {%- if p.cv %}
-        <li><a href="{{ p.cv | relative_url }}" target="_blank" rel="noopener" aria-label="{{ t.cv_aria }}">CV</a></li>
-        {%- endif %}
-        {%- for l in p.links %}
-        <li><a href="{{ l.url }}">{{ l.label }}</a></li>
-        {%- endfor %}
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="about" aria-labelledby="h-about">
-  <div class="container">
-    <h2 class="section__title" id="h-about">{{ t.sec_about }}</h2>
+{%- comment -%}
+  Two columns: the margin holds the photo, venues and dates; the text column holds the rest.
+{%- endcomment -%}
+<section class="hero row" id="about" aria-labelledby="name">
+  <img class="hero__photo margin" src="{{ p.photo | relative_url }}" alt="{{ p.name[page.lang] }}" width="152" height="152">
+  <div class="body">
+    <h1 id="name" class="hero__name">{{ p.name[page.lang] }} <span class="hero__alt-name" lang="{{ other_lang }}">{{ p.name[other_lang] }}</span></h1>
     <div class="prose">
 {{ content }}
     </div>
+    <ul class="hero__links links">
+      <li><a class="js-copy-email" href="mailto:{{ p.email }}" data-email="{{ p.email }}" data-copied="{{ t.email_copied }}" title="{{ t.email_copy_title }}: {{ p.email }}">{{ t.email }}</a></li>
+      <li><a href="{{ p.cv | relative_url }}" target="_blank" rel="noopener" aria-label="{{ t.cv_aria }}">CV</a></li>
+      {%- for l in p.links %}
+      <li><a href="{{ l.url }}">{{ l.label }}</a></li>
+      {%- endfor %}
+    </ul>
   </div>
 </section>
 
 <section class="section" id="research" aria-labelledby="h-research">
-  <div class="container">
-    <h2 class="section__title" id="h-research">{{ t.sec_research }}</h2>
-    <p class="section__lead">{{ p.research_goal[page.lang] }}</p>
-    <figure class="convergence-figure">
-      {% include convergence.html %}
-    </figure>
-    <ul class="pillars">
+  <div class="row">
+    <div class="body">
+      <h2 id="h-research">{{ t.sec_research }}</h2>
+      <p>{{ p.research_goal[page.lang] }}</p>
       {%- for i in p.pillars %}
-      <li class="pillar pillar--{{ i.id }}">
-        {%- assign il_title = i.illus_title[page.lang] %}
-        <div class="pillar__art">{% include illus/{{ i.id }}.svg title=il_title %}</div>
-        <div class="pillar__body">
-          <h3>{{ i.title[page.lang] }}</h3>
-          <p class="pillar__summary">{{ i.summary[page.lang] }}</p>
-          {%- assign topics = i.topics[page.lang] -%}
-          {%- if topics.size > 0 %}
-          <ul class="tags">{% for topic in topics %}<li>{{ topic }}</li>{% endfor %}</ul>
-          {%- endif %}
-          {%- if i.project_ref -%}
-          {%- assign proj = site.pages | where: "ref", i.project_ref | where: "lang", page.lang | first -%}
-          {%- if proj %}
-          <a class="pillar__more" href="{{ proj.url | relative_url }}">{{ i.more[page.lang] }} →</a>
-          {%- endif -%}
-          {%- endif %}
-        </div>
-      </li>
+      <div class="pillar pillar--{{ i.id }}">
+        <h3>{{ i.title }}</h3>
+        <p>{{ i.summary[page.lang] }}</p>
+      </div>
       {%- endfor %}
-    </ul>
+    </div>
   </div>
 </section>
 
 <section class="section" id="publications" aria-labelledby="h-publications">
-  <div class="container">
-    <h2 class="section__title" id="h-publications">{{ t.sec_publications }}</h2>
-    {%- for pub in site.data.publications %}
-    {% include publication.html pub=pub %}
-    {%- endfor %}
-    <p class="pub-note"><sup>*</sup> {{ t.corresponding }}</p>
-  </div>
+  <div class="row"><h2 class="body" id="h-publications">{{ t.sec_publications }}</h2></div>
+  {%- for pub in site.data.publications %}
+  {% include publication.html pub=pub %}
+  {%- endfor %}
+  <div class="row"><p class="pub-note body"><sup>*</sup> {{ t.corresponding }}</p></div>
 </section>
 
 <section class="section" id="projects" aria-labelledby="h-projects">
-  <div class="container">
-    <h2 class="section__title" id="h-projects">{{ t.sec_projects }}</h2>
-    <ul class="projects">
-      {%- for pr in site.data.projects %}
-      <li class="project" id="project-{{ pr.id }}">
-        <p class="project__org">{{ pr.org[page.lang] }}{% if pr.period %} · {{ pr.period[page.lang] }}{% endif %}</p>
-        <h3 class="project__title">{{ pr.title[page.lang] }}</h3>
-        <p class="project__meta"><span class="project__role">{{ pr.role[page.lang] }}</span> · {{ pr.team[page.lang] }}</p>
-        <p class="project__summary">{{ pr.summary[page.lang] }}</p>
-        {%- if pr.page_ref -%}
-        {%- assign pr_page = site.pages | where: "ref", pr.page_ref | where: "lang", page.lang | first -%}
-        {%- if pr_page %}
-        <a class="project__more" href="{{ pr_page.url | relative_url }}">{{ pr.more[page.lang] }} →</a>
-        {%- endif -%}
-        {%- endif %}
-      </li>
-      {%- endfor %}
-    </ul>
-  </div>
+  <div class="row"><h2 class="body" id="h-projects">{{ t.sec_projects }}</h2></div>
+  {%- for pr in site.data.projects %}
+  <article class="project row" id="project-{{ pr.id }}">
+    <p class="margin">{{ pr.period[page.lang] }}</p>
+    <div class="body">
+      <h3>{{ pr.title[page.lang] }}</h3>
+      <p class="meta">{{ pr.org[page.lang] }}</p>
+      <p>{{ pr.summary[page.lang] }}</p>
+      <p class="meta">{{ pr.role[page.lang] }}. {{ pr.team[page.lang] }}</p>
+    </div>
+  </article>
+  {%- endfor %}
 </section>
 
 <section class="section" id="experience" aria-labelledby="h-experience">
-  <div class="container">
-    <h2 class="section__title" id="h-experience">{{ t.sec_experience }}</h2>
-    <ol class="timeline">
-      {%- for x in p.experience %}
-      <li class="xp">
-        <p class="xp__head"><span class="xp__title">{{ x.title[page.lang] }}</span>, <span class="xp__org">{{ x.org[page.lang] }}</span></p>
-        <p class="xp__period">{{ x.period[page.lang] }}</p>
-        <p class="xp__summary">{{ x.summary[page.lang] }}</p>
-      </li>
-      {%- endfor %}
-    </ol>
+  <div class="row"><h2 class="body" id="h-experience">{{ t.sec_experience }}</h2></div>
+  {%- for x in p.experience %}
+  <div class="xp row">
+    <p class="xp__period margin">{{ x.period[page.lang] }}</p>
+    <div class="body">
+      <h3 class="xp__title">{{ x.title[page.lang] }}</h3>
+      <p class="xp__org meta">{{ x.org[page.lang] }}</p>
+      <p>{{ x.summary[page.lang] }}</p>
+    </div>
   </div>
+  {%- endfor %}
 </section>
 
 <section class="section" id="education" aria-labelledby="h-education">
-  <div class="container">
-    <h2 class="section__title" id="h-education">{{ t.sec_education }}</h2>
-    <ol class="timeline">
-      {%- for e in p.education %}
-      <li class="edu">
-        <p class="edu__degree">{{ e.degree[page.lang] }}</p>
-        <p class="edu__school">{{ e.school[page.lang] }}</p>
-        <p class="edu__period">{{ e.period[page.lang] }}</p>
-        {%- if e.advisor %}
-        <p class="edu__advisor">{{ e.advisor[page.lang] }}</p>
-        {%- endif %}
-      </li>
-      {%- endfor %}
-    </ol>
+  <div class="row"><h2 class="body" id="h-education">{{ t.sec_education }}</h2></div>
+  {%- for e in p.education %}
+  <div class="edu row">
+    <p class="edu__period margin">{{ e.period[page.lang] }}</p>
+    <div class="body">
+      <h3 class="edu__degree">{{ e.degree[page.lang] }}</h3>
+      <p class="edu__school meta">{{ e.school[page.lang] }}</p>
+      {%- if e.advisor %}
+      <p class="edu__advisor meta">{{ e.advisor[page.lang] }}</p>
+      {%- endif %}
+    </div>
   </div>
+  {%- endfor %}
 </section>
 
 <section class="section" id="service" aria-labelledby="h-service">
-  <div class="container">
-    <h2 class="section__title" id="h-service">{{ t.sec_service }}</h2>
-    <ul class="service">
+  <div class="row">
+    <div class="body">
+      <h2 id="h-service">{{ t.sec_service }}</h2>
       {%- for sv in p.service %}
-      <li><strong>{{ sv.role[page.lang] }}</strong>: {{ sv.venues }}</li>
+      <p>{{ sv.role[page.lang] }}: {{ sv.venues }}</p>
       {%- endfor %}
-    </ul>
+    </div>
   </div>
 </section>

@@ -10,45 +10,44 @@ layout: default
 {%- assign pub = nil -%}
 {%- if page.pub -%}{%- assign pub = site.data.publications | where: "id", page.pub | first -%}{%- endif -%}
 <article class="research">
-  <header class="research__head">
-    {%- if pub %}
-    <p class="eyebrow"><a href="{{ home_url | relative_url }}#research">{{ t.research }}</a> · {{ pub.venue }}</p>
-    <h1 class="research__title">{{ pub.title }}</h1>
-    <p class="pub-authors">
-      {%- for a in pub.authors -%}
-        {%- if a.me -%}<strong class="me">{{ a.name }}</strong>{%- else -%}{{ a.name }}{%- endif -%}
-        {%- if a.corresponding -%}<sup class="pub-corr" title="{{ t.corresponding }}">*</sup>{%- endif -%}
-        {%- unless forloop.last %}, {% endunless -%}
-      {%- endfor -%}
-      <span class="research__affil"> · {{ site.data.profile.affiliation[page.lang] }}</span>
-    </p>
-    <div class="pub-links">
-      {%- if pub.links.doi %}<a class="chip" href="{{ pub.links.doi }}">DOI</a>{% endif %}
-    {%- if pub.links.arxiv %}<a class="chip" href="{{ pub.links.arxiv }}">{{ t.link_paper }}</a>{% endif %}
-      {%- if pub.links.code %}<a class="chip" href="{{ pub.links.code }}">{{ t.link_code }}</a>{% endif %}
-      {%- if pub.links.data %}<a class="chip" href="{{ pub.links.data }}">{{ t.link_data }}</a>{% endif %}
-      <a class="chip" href="#citation">BibTeX</a>
+  <header class="research__head row">
+    <div class="margin">
+      {%- if pub %}
+      <p class="pub-venue">{{ pub.venue }}</p>
+      {% include pub-links.html pub=pub project=nil cite="#citation" %}
+      {%- elsif page.period %}
+      <p>{{ page.period }}</p>
+      {%- endif %}
     </div>
-    {%- else %}
-    <p class="eyebrow"><a href="{{ home_url | relative_url }}#research">{{ t.research }}</a>{% if page.eyebrow %} · {{ page.eyebrow }}{% endif %}</p>
-    <h1 class="research__title">{{ page.title }}</h1>
-    {%- if page.context %}
-    <p class="research__context">{{ page.context }}</p>
-    {%- endif %}
-    {%- endif %}
+    <div class="body">
+      <h1 class="research__title">{{ pub.title | default: page.title }}</h1>
+      {%- if pub %}
+      <p class="pub-authors meta">
+        {%- for a in pub.authors -%}
+          {%- if a.me -%}<strong class="me">{{ a.name }}</strong>{%- else -%}{{ a.name }}{%- endif -%}
+          {%- if a.corresponding -%}<sup class="pub-corr" title="{{ t.corresponding }}">*</sup>{%- endif -%}
+          {%- unless forloop.last %}, {% endunless -%}
+        {%- endfor -%}
+        <br>{{ site.data.profile.affiliation[page.lang] }}
+      </p>
+      {%- elsif page.context %}
+      <p class="research__context meta">{{ page.context }}</p>
+      {%- endif %}
+    </div>
   </header>
 
-  <div class="research__body prose">
+  <div class="row">
+    <div class="body prose">
 {{ content }}
-  </div>
-
-  {%- if pub %}
-  <section id="citation" class="rsec" aria-labelledby="h-citation">
-    <h2 id="h-citation">{{ t.sec_citation }}</h2>
-    <div class="bibtex__box">
-      <button type="button" class="copy-btn" data-copied="{{ t.copied }}" hidden>{{ t.copy }}</button>
-      <pre tabindex="0"><code>{{ pub.bibtex | xml_escape }}</code></pre>
+      {%- if pub %}
+      <section id="citation" class="rsec" aria-labelledby="h-citation">
+        <h2 id="h-citation">{{ t.sec_citation }}</h2>
+        <div class="bibtex__box">
+          <button type="button" class="copy-btn" data-copied="{{ t.copied }}" hidden>{{ t.copy }}</button>
+          <pre tabindex="0"><code>{{ pub.bibtex | xml_escape }}</code></pre>
+        </div>
+      </section>
+      {%- endif %}
     </div>
-  </section>
-  {%- endif %}
+  </div>
 </article>

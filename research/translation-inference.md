@@ -5,18 +5,16 @@ ref: translation
 permalink: /research/translation-inference/
 locale: en_US
 title: Inference strategies for regulatory translation
-eyebrow: Prompt Engineering
-context: "Part of the MFDS translation project · SKI-ML Lab × Ministry of Food and Drug Safety · Feb 2025 – Nov 2026"
+period: Feb 2025 – Nov 2026
+context: "Part of the MFDS translation project, SKI-ML Lab and the Ministry of Food and Drug Safety"
 description: "How we prompted a Korean–English translation model for drug regulatory documents, and the post-editing loop that checks and repairs its output."
 ---
-<section id="tldr" class="rsec tldr" markdown="1">
-## TL;DR
-
-In the MFDS translation project, how we asked the model to translate mattered almost as much as how we trained it. We compared four prompt templates and kept two: retrieval few-shot, which was the most accurate, and plain segment translation, which was the fastest. An LLM will still produce broken output now and then, so we also wrapped the model in a post-editing loop that checks every translation and repairs or flags the ones that fail.
+<section id="tldr" class="rsec lead" markdown="1">
+This page describes how we prompted the Korean–English translation model in the MFDS project, and how we caught its mistakes. We compared four prompt templates and kept two: retrieval few-shot, which was the most accurate, and segment translation, which was the fastest. The model still produced broken output now and then, so we added a post-editing loop that checks every translation and repairs or flags the ones that fail.
 </section>
 
 <section id="templates" class="rsec" markdown="1">
-## Choosing a prompt template
+## Prompt templates
 
 | Template | What the model sees |
 |---|---|
@@ -25,13 +23,13 @@ In the MFDS translation project, how we asked the model to translate mattered al
 | Context Parallel (single / multi-turn) | Neighboring source–translation pairs, as one turn or several |
 | Retrieval Few-shot | Translation pairs from a database that are similar to the input |
 
-We compared them on accuracy (BLEU) and speed. Retrieval Few-shot was the most accurate (BLEU 62.3) while staying fast. Segment gave up a little accuracy (BLEU 58.7) but was the fastest, so we kept both as final templates.
+We compared the templates on accuracy (BLEU) and speed. Retrieval Few-shot was the most accurate (BLEU 62.3) and still fast. Segment was less accurate (BLEU 58.7) but the fastest, so we kept both.
 </section>
 
 <section id="loop" class="rsec" markdown="1">
-## A safety net around the model
+## Post-editing loop
 
-When we read the fine-tuned model's output by hand, quality was good overall, but the model sometimes repeated itself or broke the format, and serious mistakes showed up in as much as about 5% of outputs. We grouped the recurring problems into four checks:
+We read the fine-tuned model's output by hand. Quality was good overall, but the model sometimes repeated itself or broke the format, and up to about 5% of outputs contained serious mistakes. We turned the recurring problems into four checks.
 
 | Check | What fails it |
 |---|---|
@@ -49,5 +47,5 @@ When we read the fine-tuned model's output by hand, quality was good overall, bu
 3. If they fail too, revise them with a post-editing model and check again.
 4. If nothing passes, return the top candidates ranked by risk and QE score, and show the user which check failed.
 
-In our tests the loop lowered the rate of detected errors, and the output stayed normal even when we fed it wrong words on purpose. The checks are rule-based, so they also raise some false alarms.
+In our tests the loop lowered the rate of detected errors, and the output stayed normal even when we put wrong words in on purpose. Because the checks rely on rules, they also raise some false alarms.
 </section>
