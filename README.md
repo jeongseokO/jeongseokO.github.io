@@ -7,8 +7,7 @@ Personal research site of Jungsuk Oh (오정석), built with Jekyll and served b
 | What | Where |
 |---|---|
 | Name, position, links, education, experience, service | `_data/profile.yml` (keep in step with `cv/cv.tex`) |
-| Research goal and the three research directions (`research_goal`, `goal`, `pillars`) | `_data/profile.yml` |
-| Research illustrations and the convergence diagram | `_includes/illus/*.svg`, `_includes/convergence.html` |
+| Research goal and the three research directions (`research_goal`, `pillars`) | `_data/profile.yml` |
 | Publications (shared by both languages) | `_data/publications.yml` |
 | Projects (shared by both languages) | `_data/projects.yml` |
 | Menu and button labels | `_data/i18n.yml` |
@@ -20,7 +19,9 @@ Personal research site of Jungsuk Oh (오정석), built with Jekyll and served b
 | CV | `cv/cv.tex`, then run `script/build-cv` (needs XeLaTeX and the Inter font) to update `cv/JungsukOh_CV.pdf` |
 | Design | `assets/css/main.css` |
 
-To show a profile photo, put it in `assets/img/` and set `photo:` in `_data/profile.yml`.
+To change the profile photo, put it in `assets/img/` and set `photo:` in `_data/profile.yml`.
+
+The left margin holds the photo, venues, dates and links; the text column holds everything else. `PlainStyleTest` in `test/site_test.rb` keeps cards, tag pills, labels above titles, "A · B" lines and arrow links from coming back.
 
 A new English page and its Korean version must share the same `ref` in their front matter; the EN/KO switch links pages by `ref`.
 

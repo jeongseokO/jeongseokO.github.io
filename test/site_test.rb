@@ -38,6 +38,13 @@ class LanguageTest < Minitest::Test
     end
   end
 
+  def test_ids_are_unique
+    PAGES.each_key do |path|
+      ids = page(path).css("[id]").map { |e| e["id"] }
+      assert_equal ids.uniq, ids, path
+    end
+  end
+
   def test_hreflang_alternates
     PAGES.each do |path, (lang, url, other)|
       doc = page(path)
@@ -95,11 +102,11 @@ class HomeTest < Minitest::Test
   end
 
   def test_nav_anchors_resolve_from_every_page
-    ids = %w[about research publications]
+    ids = %w[research publications projects]
     HOMES.each_key do |path|
       doc = page(path)
       assert_equal ids.map { |i| "##{i}" }, doc.css(".site-nav a").map { |a| a["href"] }, path
-      ids.each { |i| refute_nil doc.at_css("##{i}"), "#{path}: missing ##{i}" }
+      [*ids, "about"].each { |i| refute_nil doc.at_css("##{i}"), "#{path}: missing ##{i}" }
     end
     { "research/lsc/index.html" => "/", "ko/research/lsc/index.html" => "/ko/" }.each do |path, base|
       assert_equal ids.map { |i| "#{base}##{i}" }, page(path).css(".site-nav a").map { |a| a["href"] }, path
@@ -158,21 +165,20 @@ end
 # available there too. These pin visible labels in both languages.
 class LabelTest < Minitest::Test
   def test_home_section_labels
-    { "index.html" => %w[About Publications Copy], "ko/index.html" => %w[About Publications 복사] }.each do |path, (about, pubs, copy)|
+    { "index.html" => %w[Publications Copy], "ko/index.html" => %w[Publications 복사] }.each do |path, (pubs, copy)|
       doc = page(path)
-      assert_equal about, doc.at("#h-about").text.strip, path
       assert_equal pubs, doc.at("#h-publications").text.strip, path
       assert_equal copy, doc.at("#publications .copy-btn").text.strip, path
     end
   end
 
   def test_research_page_labels
-    { "research/lsc/index.html" => ["/#research", "Research", "Model", "Copy"],
-      "ko/research/lsc/index.html" => ["/ko/#research", "Research", "모델", "복사"] }.each do |path, (href, crumb, model, copy)|
+    { "research/lsc/index.html" => ["/", "Jungsuk Oh", "Model", "Copy"],
+      "ko/research/lsc/index.html" => ["/ko/", "오정석", "모델", "복사"] }.each do |path, (href, name, model, copy)|
       doc = page(path)
-      link = doc.at(".eyebrow a")
+      link = doc.at(".site-header .brand")
       assert_equal href, link["href"], path
-      assert_equal crumb, link.text.strip, path
+      assert_equal name, link.text.strip, path
       assert_equal model, doc.at("table.results thead th").text.strip, path
       refute_empty doc.at("table.results caption").text.strip, path
       assert_equal copy, doc.at("#citation .copy-btn").text.strip, path
@@ -201,7 +207,7 @@ class ReviewFixTest < Minitest::Test
         future = Nokogiri::HTML(File.read(File.join(out, path))).at("#pub-future")
         refute_nil future, path
         assert_nil future.at(".pub-title a"), "#{path}: title must not link anywhere"
-        assert_empty future.css(".chip--accent"), "#{path}: no project-page chip"
+        assert_empty future.css(".project-link"), "#{path}: no project-page link"
       end
     end
   end
@@ -219,10 +225,8 @@ class ReviewFixTest < Minitest::Test
     ["같은 수준", "일관된지", "이웃들하고만"].each { |bad| refute_includes lsc, bad }
     assert_includes lsc, "비슷한 수준"
     home = page("ko/index.html")
-    assert_equal "서울대학교 데이터사이언스대학원 박사과정", home.at(".hero__role").text.strip
-    assert_equal "지도교수 이재윤 · SKI-ML Lab", home.at(".hero__advisor").text.gsub(/\s+/, " ").strip
+    ["서울대학교 데이터사이언스대학원 박사과정", "이재윤 교수님", "SKI-ML 연구실"].each { |s| assert_includes home.at(".hero").text, s }
     assert_equal "한양대학교", home.css(".edu__school").last.text.strip
-    home.css(".tags li").each { |li| assert_match(/\S \(.+\)\z/, li.text.strip, "Korean tag with English gloss") }
   end
 
   # Table 4: compare with the strongest baseline per model (WUCS, WUCS, USC).
@@ -241,59 +245,40 @@ class ReviewFixTest < Minitest::Test
   end
 end
 
-# Research interests are three pillars that together aim at trustworthy AI.
+# Research interests are three directions that together aim at trustworthy AI, told in prose.
 class ResearchStructureTest < Minitest::Test
-  PILLARS = ["LLM Architecture", "Reliability", "Prompt Engineering"].freeze
-
-  def test_each_pillar_has_an_illustration
+  def test_goal_and_terms
     HOMES.each_key do |path|
-      cards = page(path).css("#research .pillar")
-      assert_equal 3, cards.size, path
-      cards.each do |card|
-        svg = card.at("svg[role=img]")
-        refute_nil svg, "#{path}: pillar illustration"
-        refute_empty svg.at("title").text.strip, "#{path}: illustration title"
-      end
+      research = page(path).at("#research")
+      assert_includes research.text, "trustworthy AI", path
+      assert_equal 3, research.css(".pillar > p").size, path
+      ["structured pruning", "chain-of-thought", "in-context learning"].each { |w| assert_includes research.text, w, path }
+      refute_includes research.text, "Architecture pruning", path
     end
   end
+end
 
-  def test_pillars_converge_on_trustworthy_ai
-    HOMES.each_key do |path|
-      fig = page(path).at("#research svg.convergence")
-      refute_nil fig, "#{path}: convergence diagram"
-      assert_includes fig.text, "Trustworthy AI", path
-      PILLARS.each { |name| assert_includes fig.text, name, path }
+# Generated-page habits that were taken out on purpose: decorative diagrams, tag pills,
+# labels above titles, "A · B · C" lines, arrows after links, and lists of bold slogans.
+class PlainStyleTest < Minitest::Test
+  def test_no_template_decoration
+    PAGES.each_key do |path|
+      doc = page(path)
+      text = doc.at("body").text
+      refute_includes text, "→", path
+      refute_includes text, " · ", path
+      refute_includes text, "TL;DR", path
+      assert_empty doc.css(".eyebrow, .tags, .chip, main li > strong:first-child, main li > p > strong:first-child"), path
     end
-  end
-
-  # The overview stays valid as papers are added, so it names no specific paper.
-  def test_diagram_names_no_paper
-    HOMES.each_key do |path|
-      page(path).css("#research svg.convergence").each do |fig|
-        refute_match(/LSC|Self-Consistency/, fig.text, path)
-      end
-    end
-  end
-
-  def test_research_terms
-    HOMES.each_key do |path|
-      text = page(path).at("#research").text
-      refute_includes text, "Architecture pruning", path
-      assert_includes text, "Structured pruning", path
-      assert_includes text, "Linear & hybrid attention", path
-    end
+    HOMES.each_key { |path| assert_empty page(path).css("main svg"), "#{path}: no decorative diagrams" }
   end
 end
 
 # Copy should read like a person wrote it: concrete topics instead of slogans,
 # no stock triads or translated-sounding connectors.
 class NaturalCopyTest < Minitest::Test
-  def test_diagram_shows_topics_not_slogans
+  def test_no_slogans
     HOMES.each_key do |path|
-      fig = page(path).at("#research svg.convergence").text
-      ["Linear attention · Pruning", "Consistency · Hallucination", "CoT · In-context learning"].each do |k|
-        assert_includes fig, k, path
-      end
       ["Efficient to run and to check", "Answers that agree and hold up", "Behavior as intended",
        "실행·검증 비용을 낮춤", "일관되고 사실에 맞는 답", "의도한 대로 동작"].each do |slogan|
         refute_includes page(path).at("main").text, slogan, path
@@ -333,7 +318,7 @@ class PreprintAndProjectTest < Minitest::Test
       end
       assert_includes pub.css("a").map { |a| a["href"] }, "https://arxiv.org/abs/2605.06105", path
       project_href = path.start_with?("ko/") ? "/ko/research/speed/" : "/research/speed/"
-      assert_equal [project_href], pub.css(".chip--accent").map { |a| a["href"] }, path
+      assert_equal [project_href], pub.css(".project-link").map { |a| a["href"] }, path
       assert_includes pub.at("pre").text, "@article{oh2026shallow", path
     end
   end
@@ -370,9 +355,9 @@ class PreprintAndProjectTest < Minitest::Test
 end
 
 class NewResearchPagesTest < Minitest::Test
-  def test_pillar_cards_link_to_their_pages
+  def test_interests_link_to_their_pages
     { "index.html" => "", "ko/index.html" => "/ko" }.each do |path, pre|
-      links = page(path).css("#research .pillar").map { |c| c.at(".pillar__more")&.[]("href") }
+      links = page(path).css("#research .pillar").map { |c| c.at("a")&.[]("href") }
       assert_equal ["#{pre}/research/speed/", "#{pre}/research/lsc/", "#{pre}/research/translation-inference/"], links, path
     end
   end
@@ -433,14 +418,14 @@ class InterestsWordingTest < Minitest::Test
     { "index.html" => "Research Interests", "ko/index.html" => "Research Interests" }.each do |path, label|
       doc = page(path)
       assert_equal label, doc.at("#h-research").text.strip, path
-      assert_equal label, doc.css(".site-nav a")[1].text.strip, path
+      assert_equal label, doc.css(".site-nav a")[0].text.strip, path
     end
   end
 
   def test_architecture_card_states_interest_not_finished_work
     en = page("index.html").at(".pillar--architecture").text
     refute_includes en, "I look at"
-    assert_includes en, "I'm interested in linear and hybrid attention"
+    assert_includes en, "I’m interested in linear and hybrid attention"
     ko = page("ko/index.html").at(".pillar--architecture").text
     refute_includes ko, "접근합니다"
     assert_includes ko, "관심이 있습니다"
@@ -483,8 +468,8 @@ end
 class EnglishLabelsOnKoreanPagesTest < Minitest::Test
   def test_korean_home_uses_english_menu_and_sections
     doc = page("ko/index.html")
-    assert_equal ["About", "Research Interests", "Publications"], doc.css(".site-nav a").map { |a| a.text.strip }
-    { "h-about" => "About", "h-research" => "Research Interests", "h-publications" => "Publications",
+    assert_equal ["Research Interests", "Publications", "Projects"], doc.css(".site-nav a").map { |a| a.text.strip }
+    { "h-research" => "Research Interests", "h-publications" => "Publications",
       "h-projects" => "Projects", "h-education" => "Education" }.each do |id, label|
       assert_equal label, doc.at("##{id}").text.strip, id
     end
@@ -494,12 +479,9 @@ class EnglishLabelsOnKoreanPagesTest < Minitest::Test
   def test_korean_research_pages_use_english_section_labels
     %w[ko/research/lsc/index.html ko/research/speed/index.html ko/research/translation-inference/index.html].each do |path|
       doc = page(path)
-      assert_equal "Research", doc.at(".eyebrow a").text.strip, path
-      assert_equal "TL;DR", doc.at("#tldr h2").text.strip, path
       cite = doc.at("#h-citation")
       assert_equal "Citation", cite.text.strip, path if cite
     end
-    assert_includes page("ko/research/translation-inference/index.html").at(".eyebrow").text, "Prompt Engineering"
   end
 end
 
@@ -509,7 +491,7 @@ class LscDoiTest < Minitest::Test
   def test_lsc_links_and_cites_the_aaai_doi
     %w[index.html ko/index.html].each do |path|
       pub = page(path).at("#pub-lsc2026")
-      assert_includes pub.css(".pub-links a").map { |a| a["href"] }, DOI_URL, path
+      assert_includes pub.css(".links a").map { |a| a["href"] }, DOI_URL, path
       bib = pub.at("pre").text
       assert_includes bib, "doi       = {10.1609/aaai.v40i38.40536}", path
       assert_includes bib, "volume    = {40}", path

@@ -8,12 +8,12 @@
     {% assign y = row | times: 25 | plus: 12 %}
     <g data-through="{{ depth }}">
       <text class="fg-axis" x="76" y="{{ y | plus: 13 }}" text-anchor="end">{{ depth | minus: 3 }}–{{ depth }}</text>
-      <rect class="fg-anchor" x="91" y="{{ y }}" width="26" height="18" rx="3"/>
+      <rect class="fg-anchor" x="91" y="{{ y }}" width="26" height="18" rx="1"/>
       {% for col in (0..7) %}
-        <rect data-prompt="" class="{% if depth > 24 %}fg-absent{% else %}fg-prompt{% endif %}" x="{{ col | times: 27 | plus: 133 }}" y="{{ y }}" width="23" height="18" rx="3"/>
+        <rect data-prompt="" class="{% if depth > 24 %}fg-absent{% else %}fg-prompt{% endif %}" x="{{ col | times: 27 | plus: 133 }}" y="{{ y }}" width="23" height="18" rx="1"/>
       {% endfor %}
       {% for col in (0..3) %}
-        <rect class="fg-decode" x="{{ col | times: 26 | plus: 362 }}" y="{{ y }}" width="22" height="18" rx="3"/>
+        <rect class="fg-decode" x="{{ col | times: 26 | plus: 362 }}" y="{{ y }}" width="22" height="18" rx="1"/>
       {% endfor %}
     </g>
   {% endfor %}

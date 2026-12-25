@@ -12,6 +12,8 @@ theme: null
 markdown: kramdown
 kramdown:
   input: GFM
+  # Sections carry their own ids; generated heading ids would duplicate them.
+  auto_ids: false
   syntax_highlighter_opts:
     disable: true
 
