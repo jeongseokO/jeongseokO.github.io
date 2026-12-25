@@ -45,7 +45,7 @@
     doi: https://doi.org/10.1609/aaai.v40i38.40536
     arxiv: https://arxiv.org/abs/2508.18395
     code: https://github.com/jeongseokO/LatentSC
-    data: https://huggingface.co/jeongseokoh
+    data: https://huggingface.co/datasets/jeongseokoh/LatentSC-Training-Data
   project_ref: lsc
   bibtex: |-
     @inproceedings{oh2026latent,

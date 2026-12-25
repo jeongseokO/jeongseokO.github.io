@@ -72,7 +72,7 @@ class HomeTest < Minitest::Test
       hrefs = pub.css("a").map { |a| a["href"] }
       assert_includes hrefs, "https://arxiv.org/abs/2508.18395", path
       assert_includes hrefs, "https://github.com/jeongseokO/LatentSC", path
-      assert_includes hrefs, "https://huggingface.co/jeongseokoh", path
+      assert_includes hrefs, "https://huggingface.co/datasets/jeongseokoh/LatentSC-Training-Data", path
       assert_includes hrefs, (lang == "en" ? "/research/lsc/" : "/ko/research/lsc/"), path
       assert_includes pub.at("pre").text, "@inproceedings{oh2026latent", path
     end
