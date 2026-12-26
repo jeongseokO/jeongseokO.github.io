@@ -43,7 +43,7 @@
 \titleformat{\section}
   {\color{accent}\footnotesize\bfseries\addfontfeature{LetterSpace=10}}
   {}{0pt}{\MakeUppercase}[\vspace{1pt}{\color{rule}\titlerule}]
-\titlespacing*{\section}{0pt}{7pt}{4pt}
+\titlespacing*{\section}{0pt}{9pt}{5pt}
 
 \setlist[itemize]{leftmargin=1.1em, itemsep=0.5pt, topsep=1.5pt, parsep=0pt, label={\color{muted}\textbullet}}
 \newlist{pubs}{enumerate}{1}
@@ -125,8 +125,13 @@ Efficient and trustworthy large language models: LLM architecture and long-conte
 \textbf{PaperInsight}, team-built knowledge graph for reading papers; organized user studies\enspace
 \link{https://paper-insight.yrotciv.workers.dev/}{[Demo]}
 \link{https://jeongseoko.github.io/projects/paperinsight/}{[Project]}\when{2026}\par
-\textbf{Mobile GUI Agent}, team-built Android agent; AndroidWorld evaluation and failure analysis\enspace
-\link{https://jeongseoko.github.io/projects/mobile-gui-agent/}{[Project]}\when{2026}\par
+\textbf{Mobile GUI Agent}, Android agent for small on-device models, team of three\enspace
+\link{https://jeongseoko.github.io/projects/mobile-gui-agent/}{[Project]}\when{2026}
+\begin{itemize}
+  \item Worked on the AndroidWorld evaluation pipeline and failure analysis. With 2B on-device models, the EcoAgent baseline fell from 25 to 9 of 116 tasks: its executor repeated wrong actions, and its observer approved 95\% of sampled steps.
+  \item As a team, replaced its three-model loop with one cloud LLM and a 68M-parameter screen parser (a fine-tuned YOLO11-L detector plus PP-OCRv5). This solved 42 tasks, against 29 for the best EcoAgent setup, with 77\% less time per task and 83\% less local GPU memory.
+  \item As a team, adapted a cloud agent's memory to local Qwen3-VL models without training them, raising tasks solved from 11 to 40 (8B) and from 18 to 45 (32B) in development runs.
+\end{itemize}
 
 % ---------------------------------------------------------------- teaching
 \section{Teaching}

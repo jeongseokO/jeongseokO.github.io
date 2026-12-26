@@ -43,8 +43,8 @@
 - id: mobile-gui-agent
   project_ref: mobile-gui-agent
   org:
-    en: Collaborative research and engineering prototype
-    ko: 공동 연구·개발 프로토타입
+    en: Collaborative research and engineering prototype, team of three
+    ko: 세 명이 함께한 연구·개발 프로토타입
   period:
     en: "2026"
     ko: "2026"
@@ -52,8 +52,8 @@
     en: Mobile GUI Agent
     ko: Mobile GUI Agent
   summary:
-    en: 'An agent that completes tasks on Android by understanding the screen and reasoning with a language model. My focus was diagnosing where execution fails, and developing more reliable ways to ground actions and evaluate performance.'
-    ko: '화면을 이해하고 언어 모델로 추론해 안드로이드에서 작업을 수행하는 에이전트입니다. 저는 실행이 어디서 실패하는지 진단하고, 동작을 화면에 정확히 연결하는 방법(action grounding)과 성능을 안정적으로 평가하는 방법을 개발하는 데 집중했습니다.'
+    en: 'We studied how to make an Android GUI agent work with small on-device models. Replacing a three-model loop with one cloud LLM and a 68M-parameter screen parser we built raised the AndroidWorld tasks solved from 29 to 42 of 116, with 77% less time per task and 83% less local GPU memory. Letting local models reuse a cloud agent’s experience took Qwen3-VL-8B from 11 to 40 tasks without training. I worked on the evaluation pipeline and failure analysis.'
+    ko: '작은 온디바이스 모델로 안드로이드 GUI 에이전트를 돌리는 방법을 연구했습니다. 모델 세 개가 나눠 하던 일을 클라우드 LLM 하나와 저희가 만든 68M 파라미터 화면 파서로 바꿔, AndroidWorld 과제 116개 중 푼 과제를 29개에서 42개로 늘렸습니다. 과제당 시간은 77%, 로컬 GPU 메모리는 83% 줄었습니다. 클라우드 에이전트의 경험을 재사용하게 하자 Qwen3-VL-8B가 푼 과제는 추가 학습 없이 11개에서 40개로 늘었습니다. 저는 평가 파이프라인과 실패 분석을 맡았습니다.'
 
 - id: mfds
   org:

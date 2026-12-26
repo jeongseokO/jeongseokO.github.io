@@ -409,6 +409,20 @@ end
 
 # The follow-up to LSC sits under Reliability; the other three are projects with a page each.
 class ProjectPagesTest < Minitest::Test
+  # The Korean page reports the same measurements as the English one, table by table.
+  def test_mobile_gui_results_match_across_languages
+    en, ko = ["projects", "ko/projects"].map do |dir|
+      File.read(File.expand_path("../#{dir}/mobile-gui-agent.md", __dir__)).scan(/^\|.*\|$/).map { |row| row.scan(/\d[\d.,]*/) }
+    end
+    assert_equal en, ko
+    assert_operator en.flatten.size, :>, 40
+    ["projects", "ko/projects"].each do |dir|
+      page = Nokogiri::HTML(File.read(File.join(SITE, dir, "mobile-gui-agent", "index.html")))
+      assert_equal 4, page.css("main table").size, dir
+      refute_match(/\|/, page.at("main").text, dir)
+    end
+  end
+
   PROJECTS = { "research-loop" => "Research Loop", "paperinsight" => "PaperInsight", "mobile-gui-agent" => "Mobile GUI Agent" }.freeze
   PUBLIC_LINKS = { "research-loop" => ["https://airesearchloop.com/"],
                    "paperinsight" => ["https://paper-insight.yrotciv.workers.dev/"],
