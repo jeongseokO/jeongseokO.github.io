@@ -30,7 +30,17 @@ class CvTest < Minitest::Test
   end
 
   def test_removed_content
-    ["010-", "GPA", "eGlobal", "LatentCOMP", "Research Loop", "Coursework", "LLM Training Program"].each { |s| refute_includes text, s }
+    ["010-", "GPA", "eGlobal", "LatentCOMP", "Coursework", "LLM Training Program"].each { |s| refute_includes text, s }
+  end
+
+  def test_projects
+    # After the last research entry, newest first as on the home page, then Teaching.
+    order = ["Delivered the final model", "Research Loop,", "PaperInsight,", "Mobile GUI Agent,", "Teaching Assistant"].map { |t| text.index(t) }
+    assert_equal order.compact.sort, order
+    urls = pdf_run("pdfinfo", "-url", PDF)
+    ["https://airesearchloop.com/", "https://paper-insight.yrotciv.workers.dev/",
+     "https://jeongseoko.github.io/projects/research-loop/", "https://jeongseoko.github.io/projects/paperinsight/",
+     "https://jeongseoko.github.io/projects/mobile-gui-agent/"].each { |u| assert_includes urls, u }
   end
 
   def test_english_only
