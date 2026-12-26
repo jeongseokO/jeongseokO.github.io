@@ -409,6 +409,20 @@ end
 
 # The follow-up to LSC sits under Reliability; the other three are projects with a page each.
 class ProjectPagesTest < Minitest::Test
+  # The Korean page reports the same measurements as the English one, table by table.
+  def test_mobile_gui_results_match_across_languages
+    en, ko = ["projects", "ko/projects"].map do |dir|
+      File.read(File.expand_path("../#{dir}/mobile-gui-agent.md", __dir__)).scan(/^\|.*\|$/).map { |row| row.scan(/\d[\d.,]*/) }
+    end
+    assert_equal en, ko
+    assert_operator en.flatten.size, :>, 40
+    ["projects", "ko/projects"].each do |dir|
+      page = Nokogiri::HTML(File.read(File.join(SITE, dir, "mobile-gui-agent", "index.html")))
+      assert_equal 4, page.css("main table").size, dir
+      refute_match(/\|/, page.at("main").text, dir)
+    end
+  end
+
   PROJECTS = { "research-loop" => "Research Loop", "paperinsight" => "PaperInsight", "mobile-gui-agent" => "Mobile GUI Agent" }.freeze
   PUBLIC_LINKS = { "research-loop" => ["https://airesearchloop.com/"],
                    "paperinsight" => ["https://paper-insight.yrotciv.workers.dev/"],
@@ -429,14 +443,24 @@ class ProjectPagesTest < Minitest::Test
     end
   end
 
+  # Besides the public address, a project page links only to papers and, for
+  # Research Loop, to its connection guide. Both languages cite the same papers.
+  GUIDES = { "" => "https://airesearchloop.com/guide/ai", "ko/" => "https://airesearchloop.com/guide/ai/ko" }.freeze
+  PAPER = %r{\Ahttps://(doi\.org/10\.|arxiv\.org/abs/)}
+
   def test_project_pages_link_only_to_public_addresses
     PROJECTS.each do |id, title|
-      ["", "ko/"].each do |pre|
+      cited = ["", "ko/"].map do |pre|
         path = "#{pre}projects/#{id}/index.html"
         main = page(path).at("main")
         assert_equal title, main.at(".research__title").text.strip, path
-        assert_equal PUBLIC_LINKS[id], main.css("a").map { |a| a["href"] }.grep(/\Ahttp/).uniq, path
+        papers, others = main.css("a").map { |a| a["href"] }.grep(/\Ahttp/).uniq.partition { |href| href.match?(PAPER) }
+        expected = PUBLIC_LINKS[id] + (id == "research-loop" ? [GUIDES[pre]] : [])
+        assert_equal expected, others, path
+        papers
       end
+      refute_empty cited.first, id
+      assert_equal(*cited, id)
     end
   end
 
