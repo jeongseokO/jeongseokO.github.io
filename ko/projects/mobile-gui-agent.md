@@ -105,3 +105,16 @@ GPT-6.1-terra로 만든 클라우드 에이전트가 AndroidWorld 과제를 풀�
 
 저는 AndroidWorld 평가 파이프라인을 다루며 실행 실패와 재계획 실패를 분석하고, 화면 파싱과 동작 실행 구성을 비교하고, 벤치마크 결과를 집계했습니다. 작업별 결과와 소요 시간을 기록하고 실패한 실행 과정을 살펴봤으며, 에이전트가 화면 정보와 동작 방향을 해석하는 방식을 바꿔 가며 시험했습니다.
 </section>
+
+<section id="references" class="rsec" markdown="1">
+## 참고 문헌
+
+- Rawles et al., [AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents](https://arxiv.org/abs/2405.14573)
+- Yi et al., [EcoAgent: An Efficient Device-Cloud Collaborative Multi-Agent Framework for Mobile Automation](https://arxiv.org/abs/2505.05440)
+- Gurbuz et al., [ScreenParse: Moving Beyond Sparse Grounding with Complete Screen Parsing Supervision](https://arxiv.org/abs/2602.14276)
+- Lu et al., [OmniParser for Pure Vision Based GUI Agent](https://arxiv.org/abs/2408.00203)
+- Cui et al., [PaddleOCR 3.0 Technical Report](https://arxiv.org/abs/2507.05595)
+- Bai et al., [Qwen3-VL Technical Report](https://arxiv.org/abs/2511.21631)
+- Lin et al., [ShowUI: One Vision-Language-Action Model for GUI Visual Agent](https://arxiv.org/abs/2411.17465)
+- Qin et al., [UI-TARS: Pioneering Automated GUI Interaction with Native Agents](https://arxiv.org/abs/2501.12326)
+</section>

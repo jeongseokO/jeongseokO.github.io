@@ -105,3 +105,16 @@ Each agent result is one run per task on one seed. MSP was trained on the apps t
 
 I worked on the AndroidWorld evaluation pipeline, analyzed execution and replanning failures, compared screen-parsing and action-execution configurations, and aggregated benchmark results. This involved tracking the outcome and timing of each task, inspecting failure trajectories, and testing changes to how the agent interprets screen evidence and action directions.
 </section>
+
+<section id="references" class="rsec" markdown="1">
+## References
+
+- Rawles et al., [AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents](https://arxiv.org/abs/2405.14573)
+- Yi et al., [EcoAgent: An Efficient Device-Cloud Collaborative Multi-Agent Framework for Mobile Automation](https://arxiv.org/abs/2505.05440)
+- Gurbuz et al., [ScreenParse: Moving Beyond Sparse Grounding with Complete Screen Parsing Supervision](https://arxiv.org/abs/2602.14276)
+- Lu et al., [OmniParser for Pure Vision Based GUI Agent](https://arxiv.org/abs/2408.00203)
+- Cui et al., [PaddleOCR 3.0 Technical Report](https://arxiv.org/abs/2507.05595)
+- Bai et al., [Qwen3-VL Technical Report](https://arxiv.org/abs/2511.21631)
+- Lin et al., [ShowUI: One Vision-Language-Action Model for GUI Visual Agent](https://arxiv.org/abs/2411.17465)
+- Qin et al., [UI-TARS: Pioneering Automated GUI Interaction with Native Agents](https://arxiv.org/abs/2501.12326)
+</section>
