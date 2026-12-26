@@ -15,6 +15,14 @@ PAGES = {
   "ko/research/speed/index.html" => ["ko", "/ko/research/speed/", "/research/speed/"],
   "research/translation-inference/index.html" => ["en", "/research/translation-inference/", "/ko/research/translation-inference/"],
   "ko/research/translation-inference/index.html" => ["ko", "/ko/research/translation-inference/", "/research/translation-inference/"],
+  "research/lsc-reward/index.html" => ["en", "/research/lsc-reward/", "/ko/research/lsc-reward/"],
+  "ko/research/lsc-reward/index.html" => ["ko", "/ko/research/lsc-reward/", "/research/lsc-reward/"],
+  "projects/research-loop/index.html" => ["en", "/projects/research-loop/", "/ko/projects/research-loop/"],
+  "ko/projects/research-loop/index.html" => ["ko", "/ko/projects/research-loop/", "/projects/research-loop/"],
+  "projects/paperinsight/index.html" => ["en", "/projects/paperinsight/", "/ko/projects/paperinsight/"],
+  "ko/projects/paperinsight/index.html" => ["ko", "/ko/projects/paperinsight/", "/projects/paperinsight/"],
+  "projects/mobile-gui-agent/index.html" => ["en", "/projects/mobile-gui-agent/", "/ko/projects/mobile-gui-agent/"],
+  "ko/projects/mobile-gui-agent/index.html" => ["ko", "/ko/projects/mobile-gui-agent/", "/projects/mobile-gui-agent/"],
 }.freeze
 
 def page(path)
@@ -195,7 +203,7 @@ class ReviewFixTest < Minitest::Test
   def test_paper_without_project_page_gets_no_project_link
     Dir.mktmpdir do |dir|
       src = File.expand_path("..", __dir__)
-      %w[_config.yml _data _includes _layouts assets index.md ko research 404.html].each do |f|
+      %w[_config.yml _data _includes _layouts assets index.md ko research projects 404.html].each do |f|
         FileUtils.cp_r(File.join(src, f), dir)
       end
       File.open(File.join(dir, "_data/publications.yml"), "a") do |f|
@@ -251,7 +259,7 @@ class ResearchStructureTest < Minitest::Test
     HOMES.each_key do |path|
       research = page(path).at("#research")
       assert_includes research.text, "trustworthy AI", path
-      assert_equal 3, research.css(".pillar > p").size, path
+      assert_equal 3, research.css(".pillar > h3 + p").size, path
       ["structured pruning", "chain-of-thought", "in-context learning"].each { |w| assert_includes research.text, w, path }
       refute_includes research.text, "Architecture pruning", path
     end
@@ -332,9 +340,7 @@ class PreprintAndProjectTest < Minitest::Test
   def test_mfds_project_in_both_languages
     { "index.html" => ["Ministry of Food and Drug Safety", "Feb 2025 – Nov 2026"],
       "ko/index.html" => ["식품의약품안전처", "2025.02 – 2026.11"] }.each do |path, (org, period)|
-      projects = page(path).css("#projects .project")
-      assert_equal 1, projects.size, path
-      text = projects.first.text
+      text = page(path).at("#project-mfds").text
       assert_includes text, org, path
       assert_includes text, period, path
       assert_includes text, "VaivGem-9B", path
@@ -397,6 +403,52 @@ class NewResearchPagesTest < Minitest::Test
       card = page(path).at("#project-mfds")
       ["corpus", "glossary", "말뭉치", "용어집"].each { |w| refute_includes card.text, w, path }
       assert_includes card.css("a").map { |a| a["href"] }, href, path
+    end
+  end
+end
+
+# The follow-up to LSC sits under Reliability; the other three are projects with a page each.
+class ProjectPagesTest < Minitest::Test
+  PROJECTS = { "research-loop" => "Research Loop", "paperinsight" => "PaperInsight", "mobile-gui-agent" => "Mobile GUI Agent" }.freeze
+  PUBLIC_LINKS = { "research-loop" => ["https://airesearchloop.com/"],
+                   "paperinsight" => ["https://paper-insight.yrotciv.workers.dev/"],
+                   "mobile-gui-agent" => [] }.freeze
+
+  def test_projects_newest_first_and_linked_to_their_pages
+    { "index.html" => "", "ko/index.html" => "/ko" }.each do |path, pre|
+      doc = page(path)
+      assert_equal %w[project-research-loop project-paperinsight project-mobile-gui-agent project-mfds],
+                   doc.css("#projects .project").map { |e| e["id"] }, path
+      PROJECTS.each do |id, title|
+        link = doc.at("#project-#{id} h3 a")
+        assert_equal [title, "#{pre}/projects/#{id}/"], [link.text.strip, link["href"]], path
+        outside = doc.css("#project-#{id} a").map { |a| a["href"] }.grep(/\Ahttp/)
+        assert_equal PUBLIC_LINKS[id], outside, path
+      end
+      assert_nil doc.at("#project-mfds h3 a"), "#{path}: no page of its own"
+    end
+  end
+
+  def test_project_pages_link_only_to_public_addresses
+    PROJECTS.each do |id, title|
+      ["", "ko/"].each do |pre|
+        path = "#{pre}projects/#{id}/index.html"
+        main = page(path).at("main")
+        assert_equal title, main.at(".research__title").text.strip, path
+        assert_equal PUBLIC_LINKS[id], main.css("a").map { |a| a["href"] }.grep(/\Ahttp/).uniq, path
+      end
+    end
+  end
+
+  def test_lsc_reward_is_under_reliability_and_marked_ongoing
+    { "" => "ongoing", "ko/" => "진행 중" }.each do |pre, word|
+      home = "#{pre}index.html"
+      refute_nil page(home).at(%(.pillar--reliability a[href="/#{pre}research/lsc-reward/"])), home
+      path = "#{pre}research/lsc-reward/index.html"
+      main = page(path).at("main")
+      assert_includes main.text, word, path
+      refute_nil main.at(%(a[href="/#{pre}research/lsc/"])), path
+      assert_nil main.at("#citation"), "#{path}: no paper yet"
     end
   end
 end

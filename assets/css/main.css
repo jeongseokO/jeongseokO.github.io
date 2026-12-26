@@ -127,6 +127,7 @@ b { font-weight: 600; }
 
 .section { margin-top: 3.75rem; scroll-margin-top: 1.5rem; }
 .pillar { margin-top: 1.25rem; }
+.pillar p + p { margin-top: .5rem; }
 
 .pub, .project, .xp, .edu { margin-top: 1.75rem; }
 .edu { margin-top: 1rem; }
@@ -134,10 +135,10 @@ b { font-weight: 600; }
 .pub h3 + p, .project h3 + p, .xp h3 + p, .edu h3 + p { margin-top: .1rem; }
 .pub-summary, .project .meta + p, .xp .meta + p { margin-top: .5rem; }
 .project p + .meta { margin-top: .5rem; }
-.pub-title a { color: inherit; text-decoration-color: var(--rule); }
-.pub-title a:hover { color: var(--link); }
+.pub-title a, .project-title a { color: inherit; text-decoration-color: var(--rule); }
+.pub-title a:hover, .project-title a:hover { color: var(--link); }
 .pub-authors .me { color: var(--ink); font-weight: 600; }
-.pub .links { margin-top: .5rem; font-size: .9em; }
+.pub .links, .project .links { margin-top: .5rem; font-size: .9em; }
 .pub-note { margin-top: 1.25rem; color: var(--ink-2); font-size: .85em; }
 sup { line-height: 0; }
 
@@ -172,9 +173,9 @@ pre code { font-size: inherit; }
 .rsec { margin-top: 2.75rem; scroll-margin-top: 1.5rem; }
 .rsec.lead { margin-top: 1.75rem; }
 .rsec h2 { margin-bottom: .75rem; font-size: 1.375rem; }
-.rsec > * + p, .rsec > * + ol { margin-top: 1em; }
-.rsec > h2 + p, .rsec > h2 + ol { margin-top: 0; }
-.rsec ol { padding-left: 1.4rem; }
+.rsec > * + p, .rsec > * + ol, .rsec > * + ul { margin-top: 1em; }
+.rsec > h2 + p, .rsec > h2 + ol, .rsec > h2 + ul { margin-top: 0; }
+.rsec ol, .rsec ul { padding-left: 1.4rem; }
 .rsec li + li { margin-top: .5rem; }
 .rsec > pre { margin-top: 1em; }
 

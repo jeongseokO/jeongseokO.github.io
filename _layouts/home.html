@@ -32,6 +32,9 @@ layout: default
       <div class="pillar pillar--{{ i.id }}">
         <h3>{{ i.title }}</h3>
         <p>{{ i.summary[page.lang] }}</p>
+        {%- if i.ongoing %}
+        <p>{{ i.ongoing[page.lang] }}</p>
+        {%- endif %}
       </div>
       {%- endfor %}
     </div>
@@ -49,13 +52,25 @@ layout: default
 <section class="section" id="projects" aria-labelledby="h-projects">
   <div class="row"><h2 class="body" id="h-projects">{{ t.sec_projects }}</h2></div>
   {%- for pr in site.data.projects %}
+  {%- assign project = nil -%}
+  {%- if pr.project_ref -%}
+    {%- assign project = site.pages | where: "ref", pr.project_ref | where: "lang", page.lang | first -%}
+  {%- endif %}
   <article class="project row" id="project-{{ pr.id }}">
     <p class="margin">{{ pr.period[page.lang] }}</p>
     <div class="body">
-      <h3>{{ pr.title[page.lang] }}</h3>
+      <h3 class="project-title">{% if project %}<a href="{{ project.url | relative_url }}">{{ pr.title[page.lang] }}</a>{% else %}{{ pr.title[page.lang] }}{% endif %}</h3>
       <p class="meta">{{ pr.org[page.lang] }}</p>
       <p>{{ pr.summary[page.lang] }}</p>
+      {%- if pr.role %}
       <p class="meta">{{ pr.role[page.lang] }}. {{ pr.team[page.lang] }}</p>
+      {%- endif %}
+      {%- if project %}
+      <ul class="links">
+        {%- if pr.site %}<li><a href="{{ pr.site.url }}">{{ pr.site.label[page.lang] }}</a></li>{% endif %}
+        <li><a class="project-link" href="{{ project.url | relative_url }}">{{ t.link_project }}</a></li>
+      </ul>
+      {%- endif %}
     </div>
   </article>
   {%- endfor %}
