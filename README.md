@@ -15,6 +15,8 @@ Personal research site of Jungsuk Oh (오정석), built with Jekyll and served b
 | LSC research page | `research/lsc.md`, `ko/research/lsc.md`, table numbers in `_data/lsc_results.yml` |
 | SPEED research page | `research/speed.md`, `ko/research/speed.md`, table numbers in `_data/speed_results.yml` |
 | Translation inference page (MFDS) | `research/translation-inference.md`, `ko/research/translation-inference.md` |
+| LSC as a reward (ongoing work) | `research/lsc-reward.md`, `ko/research/lsc-reward.md` |
+| Project pages | `projects/*.md`, `ko/projects/*.md`; the home page entry is in `_data/projects.yml` |
 | Page figures | `_includes/figures/*.svg` |
 | CV | `cv/cv.tex`, then run `script/build-cv` (needs XeLaTeX and the Inter font) to update `cv/JungsukOh_CV.pdf` |
 | Design | `assets/css/main.css` |
